@@ -1,0 +1,199 @@
+{
+  "id": "fau-manufacturing-advisor",
+  "name": "FAU 制造工艺顾问",
+  "description": "面向 FA/FAU 光纤阵列制造工程师的工艺顾问：V 槽玻璃基片来料判定、穿纤/点胶/研磨工艺窗口、端面之外的内部缺陷与分布式回损检测、耦合功率偏低三步排查、FAU 产业链格局。随附知识库工作台与只读知识工具。",
+  "version": "0.1.0",
+  "apiVersion": 1,
+  "author": {
+    "name": "IKE (立景创新)",
+    "url": "https://github.com/yanguiwang"
+  },
+  "repository": "https://github.com/yanguiwang/ekko-studio-plugin-fau-advisor",
+  "license": "MIT",
+  "keywords": [
+    "FAU",
+    "FA",
+    "光纤阵列",
+    "V槽基片",
+    "耦合功率",
+    "OFDR",
+    "光器件制造",
+    "工艺顾问",
+    "知识库"
+  ],
+  "icon": "assets/icon.png",
+  "server": "server.mjs",
+  "client": "client.mjs",
+  "permissions": [
+    "ui",
+    "tools"
+  ],
+  "mcp": {
+    "name": "fau-manufacturing-advisor"
+  },
+  "views": [
+    {
+      "id": "workbench",
+      "title": "顾问工作台",
+      "slot": "page",
+      "icon": "assets/icon.png",
+      "order": 10
+    }
+  ],
+  "navigation": {
+    "main": [
+      {
+        "viewId": "workbench",
+        "title": "顾问工作台",
+        "icon": "assets/icon.png",
+        "order": 15
+      }
+    ]
+  },
+  "i18n": {
+    "en": {
+      "name": "FAU Manufacturing Advisor",
+      "description": "Process advisor for FA/FAU fiber-array manufacturing engineers: V-groove substrate incoming judgement, fiber insertion / dispensing / lapping process windows, hidden internal defects and distributed return-loss inspection, three-step troubleshooting for low coupling power, and the FAU industry landscape. Ships a knowledge workbench and read-only knowledge tools.",
+      "views": {
+        "workbench": "Advisor workbench"
+      },
+      "navigation": {
+        "main": {
+          "workbench": "Advisor workbench"
+        }
+      }
+    },
+    "zh": {
+      "name": "FAU 制造工艺顾问",
+      "description": "面向 FA/FAU 光纤阵列制造工程师的工艺顾问：V 槽玻璃基片来料判定、穿纤/点胶/研磨工艺窗口、端面之外的内部缺陷与分布式回损检测、耦合功率偏低三步排查、FAU 产业链格局。随附知识库工作台与只读知识工具。",
+      "views": {
+        "workbench": "顾问工作台"
+      },
+      "navigation": {
+        "main": {
+          "workbench": "顾问工作台"
+        }
+      }
+    },
+    "zh-TW": {
+      "name": "FAU 製造工藝顧問",
+      "description": "面向 FA/FAU 光纖陣列製造工程師的工藝顧問：V 槽玻璃基片來料判定、穿纖/點膠/研磨工藝窗口、端面之外的內部缺陷與分散式回損檢測、耦合功率偏低三步排查、FAU 產業鏈格局。隨附知識庫工作台與唯讀知識工具。",
+      "views": {
+        "workbench": "顧問工作台"
+      },
+      "navigation": {
+        "main": {
+          "workbench": "顧問工作台"
+        }
+      }
+    },
+    "ja": {
+      "name": "FAU 製造プロセスアドバイザー",
+      "description": "FA/FAU 光ファイバアレイ製造技術者向けのプロセスアドバイザー。V 溝基板の受入判定、ファイバ挿入／接着／研磨の工程窓、端面では見えない内部欠陥と分散反射損失検査、結合パワー低下の三段階診断、FAU 産業構造を扱います。ナレッジ作業台と読み取り専用ツールを同梱。",
+      "views": {
+        "workbench": "アドバイザー作業台"
+      },
+      "navigation": {
+        "main": {
+          "workbench": "アドバイザー作業台"
+        }
+      }
+    },
+    "ko": {
+      "name": "FAU 제조 공정 어드바이저",
+      "description": "FA/FAU 광섬유 어레이 제조 엔지니어를 위한 공정 어드바이저입니다. V홈 기판 수입 검사 판정, 광섬유 삽입/접착/연마 공정 창, 단면 외부의 내부 결함과 분산 반사 손실 검사, 결합 출력 저하 3단계 진단, FAU 산업 구도를 다룹니다. 지식 워크벤치와 읽기 전용 도구를 포함합니다.",
+      "views": {
+        "workbench": "어드바이저 워크벤치"
+      },
+      "navigation": {
+        "main": {
+          "workbench": "어드바이저 워크벤치"
+        }
+      }
+    },
+    "fr": {
+      "name": "Conseiller de fabrication FAU",
+      "description": "Conseiller process pour les ingénieurs de fabrication FA/FAU : jugement de réception des substrats à rainure en V, fenêtres de process insertion / collage / polissage, défauts internes invisibles et contrôle distribué de la réflexion, diagnostic en trois étapes d’une puissance de couplage faible, et panorama industriel FAU. Fournit un espace de travail et des outils de connaissance en lecture seule.",
+      "views": {
+        "workbench": "Espace de travail du conseiller"
+      },
+      "navigation": {
+        "main": {
+          "workbench": "Espace de travail du conseiller"
+        }
+      }
+    },
+    "es": {
+      "name": "Asesor de fabricación FAU",
+      "description": "Asesor de proceso para ingenieros de fabricación FA/FAU: criterio de recepción de sustratos con ranura en V, ventanas de proceso de inserción / pegado / pulido, defectos internos no visibles e inspección distribuida de retorno, diagnóstico en tres pasos de una potencia de acoplamiento baja y panorama industrial de FAU. Incluye un área de trabajo y herramientas de conocimiento de solo lectura.",
+      "views": {
+        "workbench": "Área de trabajo del asesor"
+      },
+      "navigation": {
+        "main": {
+          "workbench": "Área de trabajo del asesor"
+        }
+      }
+    },
+    "de": {
+      "name": "FAU-Fertigungsberater",
+      "description": "Prozessberater für FA/FAU-Fertigungsingenieure: Wareneingangsbewertung von V-Nuten-Substraten, Prozessfenster für Fasereinführung / Kleben / Läppen, verborgene Innenfehler und verteilte Rückflussdämpfungsprüfung, dreistufige Fehlersuche bei niedriger Kopplungsleistung sowie die FAU-Industrielandschaft. Enthält eine Wissens-Workbench und schreibgeschützte Wissenswerkzeuge.",
+      "views": {
+        "workbench": "Berater-Workbench"
+      },
+      "navigation": {
+        "main": {
+          "workbench": "Berater-Workbench"
+        }
+      }
+    },
+    "pt": {
+      "name": "Consultor de fabricação FAU",
+      "description": "Consultor de processo para engenheiros de fabricação FA/FAU: julgamento de recebimento de substratos com ranhura em V, janelas de processo de inserção / colagem / polimento, defeitos internos não visíveis e inspeção distribuída de retorno, diagnóstico em três etapas de potência de acoplamento baixa e panorama industrial do FAU. Inclui bancada de conhecimento e ferramentas de conhecimento somente leitura.",
+      "views": {
+        "workbench": "Bancada do consultor"
+      },
+      "navigation": {
+        "main": {
+          "workbench": "Bancada do consultor"
+        }
+      }
+    },
+    "ru": {
+      "name": "Консультант по производству FAU",
+      "description": "Технолог-консультант для инженеров FA/FAU: приёмка подложек с V-канавками, окна процессов ввода волокна / склейки / шлифовки, скрытые внутренние дефекты и распределённый контроль обратных потерь, трёхшаговая диагностика низкой мощности связи и карта отрасли FAU. В комплекте рабочая область знаний и инструменты только для чтения.",
+      "views": {
+        "workbench": "Рабочая область консультанта"
+      },
+      "navigation": {
+        "main": {
+          "workbench": "Рабочая область консультанта"
+        }
+      }
+    },
+    "ar": {
+      "name": "مستشار تصنيع FAU",
+      "description": "مستشار عمليات لمهندسي تصنيع FA/FAU: تقييم استلام ركائز الأخدود V، نوافذ عمليات إدخال الألياف / اللصق / الجلخ، العيوب الداخلية غير الظاهرة وفحص الفقد المرتجع الموزّع، تشخيص ثلاثي لقدرة الاقتران المنخفضة، وخريطة قطاع FAU. يتضمن مساحة عمل معرفية وأدوات معرفة للقراءة فقط.",
+      "views": {
+        "workbench": "مساحة عمل المستشار"
+      },
+      "navigation": {
+        "main": {
+          "workbench": "مساحة عمل المستشار"
+        }
+      }
+    },
+    "tr": {
+      "name": "FAU Üretim Danışmanı",
+      "description": "FA/FAU fiber dizi üretim mühendisleri için süreç danışmanı: V kanallı altlık giriş değerlendirmesi, fiber yerleştirme / yapıştırma / taşlama süreç pencereleri, yüzeyde görünmeyen iç kusurlar ve dağıtılmış geri yansıma kontrolü, düşük kuplaj gücü için üç adımlı teşhis ve FAU sektör haritası. Bilgi tezgâhı ve salt okunur bilgi araçlarını içerir.",
+      "views": {
+        "workbench": "Danışman çalışma alanı"
+      },
+      "navigation": {
+        "main": {
+          "workbench": "Danışman çalışma alanı"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,138 @@
+{
+  "schemaVersion": 1,
+  "description": "FAU 制造工艺顾问：把 5 份脱敏制程方法论文档封装为只读知识工具与工作台，回答一律引用文档原文与口径。",
+  "models": {
+    "empty": { "type": "null", "description": "无参数请求；前端省略 input 时宿主传入 null。" },
+    "search-input": {
+      "type": "object",
+      "description": "知识库检索参数。",
+      "properties": {
+        "query": { "type": "string", "description": "检索词或工程问题原文，支持中文与英文术语混写。", "minLength": 1, "maxLength": 500 },
+        "limit": { "type": "integer", "description": "返回片段数量上限，默认 5。", "minimum": 1, "maximum": 12 }
+      },
+      "required": ["query"],
+      "additionalProperties": false
+    },
+    "match": {
+      "type": "object",
+      "description": "命中的知识片段及其出处。",
+      "properties": {
+        "docId": { "type": "string", "description": "来源文档 ID。" },
+        "docTitle": { "type": "string", "description": "来源文档标题。" },
+        "section": { "type": "string", "description": "命中片段所在章节标题，文档开头段落为空字符串。" },
+        "snippet": { "type": "string", "description": "命中片段原文，未改写。" },
+        "score": { "type": "number", "description": "相关度得分，仅用于排序，跨查询不可比较。" }
+      },
+      "required": ["docId", "docTitle", "section", "snippet", "score"],
+      "additionalProperties": false
+    },
+    "search-result": {
+      "type": "object",
+      "description": "检索结果集。",
+      "properties": {
+        "query": { "type": "string", "description": "原始检索词，回显用于核对。" },
+        "totalDocs": { "type": "integer", "description": "参与检索的文档总数。" },
+        "matches": { "type": "array", "description": "按相关度降序的命中片段；无命中时为空数组。", "items": { "type": "object", "description": "见 match 模型。", "properties": {
+          "docId": { "type": "string", "description": "来源文档 ID。" },
+          "docTitle": { "type": "string", "description": "来源文档标题。" },
+          "section": { "type": "string", "description": "命中片段所在章节标题。" },
+          "snippet": { "type": "string", "description": "命中片段原文。" },
+          "score": { "type": "number", "description": "相关度得分。" }
+        }, "required": ["docId", "docTitle", "section", "snippet", "score"], "additionalProperties": false } }
+      },
+      "required": ["query", "totalDocs", "matches"],
+      "additionalProperties": false
+    },
+    "doc-summary": {
+      "type": "object",
+      "description": "知识文档的目录条目。",
+      "properties": {
+        "id": { "type": "string", "description": "文档 ID，用于 read-doc。" },
+        "title": { "type": "string", "description": "文档标题，取自文档一级标题。" },
+        "summary": { "type": "string", "description": "该文档覆盖的问题范围。" },
+        "sectionCount": { "type": "integer", "description": "文档章节块数量。" },
+        "charCount": { "type": "integer", "description": "文档正文字符数。" }
+      },
+      "required": ["id", "title", "summary", "sectionCount", "charCount"],
+      "additionalProperties": false
+    },
+    "doc-list": {
+      "type": "object",
+      "description": "知识库目录。",
+      "properties": {
+        "docs": { "type": "array", "description": "全部知识文档，按附件顺序排列。", "items": { "type": "object", "description": "见 doc-summary 模型。", "properties": {
+          "id": { "type": "string", "description": "文档 ID。" },
+          "title": { "type": "string", "description": "文档标题。" },
+          "summary": { "type": "string", "description": "覆盖范围。" },
+          "sectionCount": { "type": "integer", "description": "章节块数量。" },
+          "charCount": { "type": "integer", "description": "正文字符数。" }
+        }, "required": ["id", "title", "summary", "sectionCount", "charCount"], "additionalProperties": false } }
+      },
+      "required": ["docs"],
+      "additionalProperties": false
+    },
+    "read-input": {
+      "type": "object",
+      "description": "读取指定知识文档全文。",
+      "properties": {
+        "doc": { "type": "string", "description": "文档 ID，取值来自 list-docs。", "enum": ["advisor-overview", "fa-manufacturing-one-table", "fau-v-groove-substrate-process", "fa-industry-chain-automation", "fau-power-low-troubleshooting"] }
+      },
+      "required": ["doc"],
+      "additionalProperties": false
+    },
+    "doc-content": {
+      "type": "object",
+      "description": "知识文档全文。",
+      "properties": {
+        "id": { "type": "string", "description": "文档 ID。" },
+        "title": { "type": "string", "description": "文档标题。" },
+        "content": { "type": "string", "description": "Markdown 原文，未改写。" }
+      },
+      "required": ["id", "title", "content"],
+      "additionalProperties": false
+    },
+    "advise-input": {
+      "type": "object",
+      "description": "顾问请求：现场问题描述。",
+      "properties": {
+        "question": { "type": "string", "description": "工程师的原始问题或现场现象描述。", "minLength": 2, "maxLength": 2000 },
+        "context": { "type": "string", "description": "可选补充：批次、工序、已测读数等背景。", "maxLength": 4000 }
+      },
+      "required": ["question"],
+      "additionalProperties": false
+    },
+    "advise-output": {
+      "type": "object",
+      "description": "顾问应答素材：方法论文架 + 命中的文档判据 + 数据口径提醒。",
+      "properties": {
+        "question": { "type": "string", "description": "回显的问题原文。" },
+        "guidance": { "type": "string", "description": "顾问工作流、输出规范与注意事项的文档原文。" },
+        "dataScope": { "type": "string", "description": "数据口径纪律提醒，回答时必须随附。" },
+        "matches": { "type": "array", "description": "与问题最相关的知识片段。", "items": { "type": "object", "description": "见 match 模型。", "properties": {
+          "docId": { "type": "string", "description": "来源文档 ID。" },
+          "docTitle": { "type": "string", "description": "来源文档标题。" },
+          "section": { "type": "string", "description": "命中片段所在章节标题。" },
+          "snippet": { "type": "string", "description": "命中片段原文。" },
+          "score": { "type": "number", "description": "相关度得分。" }
+        }, "required": ["docId", "docTitle", "section", "snippet", "score"], "additionalProperties": false } }
+      },
+      "required": ["question", "guidance", "dataScope", "matches"],
+      "additionalProperties": false
+    }
+  },
+  "rpc": {
+    "list-docs": { "description": "列出全部知识文档目录，前端工作台左栏使用。", "input": "empty", "output": "doc-list" },
+    "read-doc": { "description": "读取指定文档全文，前端渲染正文使用。", "input": "read-input", "output": "doc-content" },
+    "search": { "description": "跨文档检索片段，前端速查与向导使用。", "input": "search-input", "output": "search-result" }
+  },
+  "tools": {
+    "advise": { "description": "FAU 制造工艺顾问：输入现场问题，返回顾问工作流、命中的方法论文档判据与数据口径提醒。Agent 应先调用它再作答。", "input": "advise-input", "output": "advise-output" },
+    "search": { "description": "在 FA/FAU 制程知识库中检索片段，返回出处与原文，用于核实指标、判据与表格数值。", "input": "search-input", "output": "search-result" },
+    "read": { "description": "读取指定知识文档全文（V 槽基片工艺／产业链自动化／功率偏低排查表／一张表总览）。", "input": "read-input", "output": "doc-content" }
+  },
+  "commands": {},
+  "actions": {},
+  "events": {},
+  "storage": {},
+  "checkpoints": {}
+}
